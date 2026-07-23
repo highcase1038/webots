@@ -1,18 +1,15 @@
 from controller import Supervisor
 
 # ============================================================
-# Left-Hand Maze Solver
+# Simple Left-Hand Maze Solver
 # ============================================================
 # Goal:
-#   Move through a simple maze by following the wall on the left.
+#   Move through a maze by following the wall on the left.
 #
 # Rule:
 #   1. If there is a wall in front, turn right.
-#   2. If there is no wall on the left, turn left to find the wall.
-#   3. Otherwise, move forward while keeping the left wall nearby.
-#
-# Note:
-#   This is the mirror version of the right-hand rule.
+#   2. If there is no wall on the left, turn left.
+#   3. Otherwise, move forward.
 # ============================================================
 
 robot = Supervisor()
@@ -25,6 +22,8 @@ translation_field = self_node.getField("translation")
 # Get the wheel motors.
 left_motor = robot.getDevice("left wheel motor")
 right_motor = robot.getDevice("right wheel motor")
+
+# Set motors to velocity control mode.
 left_motor.setPosition(float("inf"))
 right_motor.setPosition(float("inf"))
 
@@ -36,29 +35,21 @@ for i in range(8):
     ps.append(sensor)
 
 # Speed and sensor settings.
-BASE_SPEED = 2.0
-MAX_SPEED = 4.0
-FRONT_THRESHOLD = 90
-LEFT_THRESHOLD = 70
-LEFT_TARGET = 120
-KP = 0.02
+FORWARD_SPEED = 2.0      # Normal forward speed
+TURN_SPEED = 2.0         # Turning speed
+FRONT_THRESHOLD = 90     # Wall detection threshold for front sensors
+LEFT_THRESHOLD = 70      # Wall detection threshold for left sensors
 
-# Goal area near the red goal block in the original maze.
+# Goal area.
+# The robot stops when it enters this rectangle.
 GOAL_X_MIN = 0.28
 GOAL_X_MAX = 0.55
 GOAL_Y_MIN = 0.35
 GOAL_Y_MAX = 0.58
 
 
-def clamp(value, minimum, maximum):
-    """Keep a value inside a safe range."""
-    return max(minimum, min(maximum, value))
-
-
 def set_speed(left_speed, right_speed):
-    """Set wheel speeds with a safety limit."""
-    left_speed = clamp(left_speed, -MAX_SPEED, MAX_SPEED)
-    right_speed = clamp(right_speed, -MAX_SPEED, MAX_SPEED)
+    """Set the speed of the left and right wheels."""
     left_motor.setVelocity(left_speed)
     right_motor.setVelocity(right_speed)
 
@@ -66,6 +57,7 @@ def set_speed(left_speed, right_speed):
 print("Left-Hand Maze Solver started")
 
 while robot.step(timestep) != -1:
+    # Read robot position.
     x, y, z = translation_field.getSFVec3f()
 
     # Stop when the robot reaches the goal area.
@@ -80,19 +72,18 @@ while robot.step(timestep) != -1:
     # Left sensors: ps5 and ps6.
     left_value = max(ps[5].getValue(), ps[6].getValue())
 
+    # Check if there is a wall.
     front_wall = front_value > FRONT_THRESHOLD
     left_wall = left_value > LEFT_THRESHOLD
 
     if front_wall:
         # Wall in front: turn right.
-        set_speed(2.0, -1.5)
+        set_speed(TURN_SPEED, -TURN_SPEED)
 
     elif not left_wall:
-        # No wall on the left: turn left to find it.
-        set_speed(0.3, 2.2)
+        # No wall on the left: turn left to find the wall.
+        set_speed(0.3, TURN_SPEED)
 
     else:
-        # Follow the left wall using a small proportional correction.
-        error = LEFT_TARGET - left_value
-        correction = KP * error
-        set_speed(BASE_SPEED - correction, BASE_SPEED + correction)
+        # Move forward.
+        set_speed(FORWARD_SPEED, FORWARD_SPEED)
