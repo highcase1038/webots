@@ -33,17 +33,19 @@ for i in range(3):
     sensor.enable(timestep)
     ground_sensors.append(sensor)
 
-# Speed settings.
-BASE_SPEED = 2.2
-TURN_SPEED = 1.8
+# Speed settings
+BASE_SPEED = 6
+TURN_SPEED = 5
 
-# Sensor threshold.
+# Sensor threshold
 # If the value is below this number, we treat it as black line.
+# Black Line value：300-500
+# White Floor value：800-1000
+# These numbers are raw sensor values with no physical unit. 
+# Black surfaces give lower values because they reflect less infrared light, 
+# while white surfaces give higher values because they reflect more light.
+
 LINE_THRESHOLD = 650
-
-# Remember where the line was last seen.
-last_seen = "center"
-
 
 def set_speed(left_speed, right_speed):
     """Set the speed of the left and right wheels."""
@@ -66,26 +68,17 @@ while robot.step(timestep) != -1:
     if center_on_line:
         # The robot is centered on the line.
         set_speed(BASE_SPEED, BASE_SPEED)
-        last_seen = "center"
 
     elif left_on_line:
         # The line is under the left sensor.
         # Turn left to bring the center sensor back to the line.
-        set_speed(-TURN_SPEED, TURN_SPEED)
-        last_seen = "left"
+        set_speed(0, TURN_SPEED)
 
     elif right_on_line:
         # The line is under the right sensor.
         # Turn right to bring the center sensor back to the line.
-        set_speed(TURN_SPEED, -TURN_SPEED)
-        last_seen = "right"
+        set_speed(TURN_SPEED, 0)
+        
+        
 
-    else:
-        # The line is lost.
-        # Search in the direction where the line was last seen.
-        if last_seen == "left":
-            set_speed(-TURN_SPEED, TURN_SPEED)
-        elif last_seen == "right":
-            set_speed(TURN_SPEED, -TURN_SPEED)
-        else:
-            set_speed(1.2, -1.2)
+   
