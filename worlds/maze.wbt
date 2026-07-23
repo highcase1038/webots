@@ -1,0 +1,126 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.5268337899232648 0.5268341862676721 0.6670021723913415 1.96512764468181
+  position 0.015757707076461458 -0.7120499526880948 3.2224338182532777
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+}
+Solid {
+  translation -0.37 0.15 0.14264250000000003
+  rotation -0.9972451504045081 -0.04792648796142389 -0.056614147934711805 1.0359504102875231e-16
+  children [
+    DEF wall Shape {
+      appearance PBRAppearance {
+      }
+      geometry Box {
+        size 0.25 0.25 0.3
+      }
+    }
+  ]
+  boundingObject USE wall
+  physics Physics {
+  }
+  linearVelocity 2.3543397579443236e-18 -4.237038391577215e-18 -2.4253192047287564e-16
+  angularVelocity 1.1927799367513814e-16 0 -4.0415407641410466e-17
+}
+Solid {
+  translation 0.1324299529905394 0.24224849569067383 0.135285
+  rotation -9.869745972187029e-14 6.397768226437312e-14 1 6.856412985743262e-05
+  children [
+    DEF wall Shape {
+      appearance PBRAppearance {
+      }
+      geometry Box {
+        size 0.25 0.5 0.3
+      }
+    }
+  ]
+  name "solid(2)"
+  boundingObject USE wall
+  physics Physics {
+  }
+  linearVelocity 4.774029594899811e-17 -1.8285102991285772e-17 -1.9402553637822854e-16
+  angularVelocity -9.020064504433452e-21 2.38555986731825e-16 -6.4101520759375275e-18
+}
+Solid {
+  translation 0.38 0.45 0.04909748000044841
+  rotation 0.9831246065081358 -0.1646430253420327 -0.07974134614142155 2.2234003288705887e-16
+  children [
+    DEF wall Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.23 0.1 0.1
+      }
+    }
+  ]
+  name "solid(5)"
+  boundingObject USE wall
+  physics Physics {
+  }
+  linearVelocity 7.225877797223832e-18 5.882021064478284e-17 -3.523007247791711e-12
+  angularVelocity -4.038088825838631e-16 6.185131411252875e-16 1.0084845790045073e-16
+}
+Solid {
+  translation -0.37 -0.37 0.14264250000000003
+  rotation -0.11702357915362313 -0.9436483036132745 -0.3095696383850736 9.593828214683167e-17
+  children [
+    DEF wall Shape {
+      appearance PBRAppearance {
+      }
+      geometry Box {
+        size 0.25 0.25 0.3
+      }
+    }
+  ]
+  name "solid(1)"
+  boundingObject USE wall
+  physics Physics {
+  }
+  linearVelocity 1.306192780036198e-16 2.3698791735146838e-17 -1.9402553637804927e-16
+  angularVelocity -1.19277993675138e-16 7.156679620508293e-16 -1.5269887195416658e-17
+}
+Solid {
+  translation 0.13 -0.37 0.14264250000000003
+  rotation -0.1215494834537135 -0.9801440418737468 -0.15666327026948698 9.236601288353416e-17
+  children [
+    DEF wall Shape {
+      appearance PBRAppearance {
+      }
+      geometry Box {
+        size 0.25 0.25 0.3
+      }
+    }
+  ]
+  name "solid(4)"
+  boundingObject USE wall
+  physics Physics {
+  }
+  linearVelocity 4.5280379084453443e-17 -5.2793226540328246e-17 -1.4551915228349308e-16
+  angularVelocity 2.385559873502761e-16 2.385559873502764e-16 -1.3216950166200776e-17
+}
+E-puck {
+  hidden position_0_0 163.84566964871948
+  hidden position_0_1 169.2832366402049
+  hidden rotation_1 0 0.9999999999999999 0 0.48285166205023106
+  hidden rotation_2 0 1 0 5.920418653535656
+  translation -0.4 0.4 -6.39555e-05
+  rotation 0.0004191908258997012 -0.00029324327696851913 0.9999998691437074 1.9207450311990926
+  controller "maze_solver"
+  supervisor TRUE
+}
